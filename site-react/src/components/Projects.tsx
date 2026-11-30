@@ -55,6 +55,57 @@ export default function Projects() {
     },
   ];
 
+  const flutterCards: CardType[] = [
+    {
+      name: "Aster",
+      role: "Mobile app — e-commerce",
+      description:
+        "A full-featured Material 3 e-commerce app with a polished, native mobile experience.",
+      tags: ["Flutter", "Dart", "Material 3"],
+      title: "View on GitHub",
+      src: "/images/aster.png",
+      ctaLink: "https://github.com/vladimirfiffie/Aster",
+      aspect: "portrait",
+      fit: "contain",
+    },
+    {
+      name: "MilePost",
+      role: "Mobile app — delivery operations",
+      description:
+        "An offline-first delivery application for route tracking, manifests, and proof of delivery.",
+      tags: ["Flutter", "Dart", "Offline-first", "GPS"],
+      title: "View on GitHub",
+      src: "/images/milepost.png",
+      ctaLink: "https://github.com/vladimirfiffie/MilePost",
+      aspect: "portrait",
+      fit: "contain",
+    },
+    {
+      name: "SecureNotes",
+      role: "Mobile app — secure productivity",
+      description:
+        "A privacy-focused notes app with folder organization, biometric protection, and encrypted local storage.",
+      tags: ["Flutter", "Dart", "Encryption", "Biometrics"],
+      title: "View on GitHub",
+      src: "/images/securenotes.png",
+      ctaLink: "https://github.com/vladimirfiffie/SecureNotes",
+      aspect: "portrait",
+      fit: "contain",
+    },
+    {
+      name: "Stride",
+      role: "Cross-platform mobile app",
+      description:
+        "A Flutter mobile application built for a smooth, focused cross-platform experience.",
+      tags: ["Flutter", "Dart", "Cross-platform"],
+      title: "View on GitHub",
+      src: "/images/stride.png",
+      ctaLink: "https://github.com/vladimirfiffie/Stride",
+      aspect: "portrait",
+      fit: "contain",
+    },
+  ];
+
   const inProgressCards: CardType[] = [
     {
       name: "Airflow",
@@ -87,6 +138,19 @@ export default function Projects() {
       </div>
 
       <FocusCards cards={cards} defaultFit="cover" />
+
+      <div className="max-w-6xl mx-auto px-4 md:px-8">
+        <div className="mt-20 sm:mt-28 md:mt-40">
+          <h2
+            className="font-black text-center mb-8 sm:mb-10 md:mb-12 text-foreground tracking-tighter leading-none uppercase"
+            style={{ fontSize: "clamp(1.6rem, 6vw, 4rem)" }}
+          >
+            Flutter Apps<span className="text-primary">.</span>
+          </h2>
+        </div>
+      </div>
+
+      <FocusCards cards={flutterCards} defaultFit="contain" />
 
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         {/* ── In Progress ── */}
