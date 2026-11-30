@@ -141,12 +141,18 @@ export default function Projects() {
 
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="mt-20 sm:mt-28 md:mt-40">
+          <p className="mb-3 text-center text-xs font-black uppercase tracking-[0.2em] text-primary">
+            Built with Flutter
+          </p>
           <h2
-            className="font-black text-center mb-8 sm:mb-10 md:mb-12 text-foreground tracking-tighter leading-none uppercase"
+            className="font-black text-center mb-4 text-foreground tracking-tighter leading-none uppercase"
             style={{ fontSize: "clamp(1.6rem, 6vw, 4rem)" }}
           >
-            Flutter Apps<span className="text-primary">.</span>
+            Mobile Apps<span className="text-primary">.</span>
           </h2>
+          <p className="text-center mb-8 sm:mb-10 md:mb-12 text-sm font-medium text-muted-foreground">
+            Apps I’m designing
+          </p>
         </div>
       </div>
 
