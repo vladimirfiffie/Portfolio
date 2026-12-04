@@ -80,18 +80,7 @@ export default function Projects() {
       aspect: "portrait",
       fit: "contain",
     },
-    {
-      name: "SecureNotes",
-      role: "Mobile app — secure productivity",
-      description:
-        "A privacy-focused notes app with folder organization, biometric protection, and encrypted local storage.",
-      tags: ["Flutter", "Dart", "Encryption", "Biometrics"],
-      title: "View on GitHub",
-      src: "/images/securenotes.png",
-      ctaLink: "https://github.com/vladimirfiffie/SecureNotes",
-      aspect: "portrait",
-      fit: "contain",
-    },
+
     {
       name: "Stride",
       role: "Cross-platform mobile app",

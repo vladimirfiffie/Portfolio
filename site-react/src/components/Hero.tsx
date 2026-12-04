@@ -87,7 +87,7 @@ const SwipeIndicator = () => {
 /* Facts strip under the CTAs */
 const facts = [
   { k: "Graduated", v: "2025" },
-  { k: "Projects", v: "4 Shipped" },
+  { k: "Projects", v: "3 Shipped" },
   { k: "Status", v: "Open to work" },
 ];
 
