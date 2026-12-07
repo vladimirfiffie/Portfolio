@@ -6,7 +6,7 @@ import ProjectMedia from "@/components/ui/project-media";
 export type CardType = {
   /** CTA label, e.g. "View on GitHub" */
   title: string;
-  /** Project name shown under the card */
+  /** Project name shown under the image */
   name?: string;
   /** What you specifically did on it */
   role?: string;
@@ -22,15 +22,12 @@ export type CardType = {
   fit?: "cover" | "contain" | "fill";
 };
 
-const ratioOf = (aspect: CardType["aspect"]) =>
-  aspect === "portrait" ? "3/4" : aspect === "landscape" ? "16/9" : "1/1";
-
 /* ── Text block under each card ── */
 const CardMeta = ({ card }: { card: CardType }) => {
   if (!card.name && !card.description) return null;
 
   return (
-    <div className="mt-4 whitespace-normal sm:mt-5">
+    <div className="whitespace-normal">
       {card.name && (
         <h3
           className="font-black uppercase leading-none tracking-tighter text-foreground"
@@ -129,8 +126,15 @@ export function FocusCards({
           >
             {card.src && (
               <div
-                className="relative w-full overflow-hidden rounded-2xl border border-border bg-secondary"
-                style={{ aspectRatio: ratioOf(card.aspect) }}
+                className="relative mb-4 w-full overflow-hidden rounded-2xl border border-border bg-secondary"
+                style={{
+                  aspectRatio:
+                    card.aspect === "portrait"
+                      ? "3/4"
+                      : card.aspect === "landscape"
+                        ? "16/9"
+                        : "1/1",
+                }}
               >
                 <ProjectMedia
                   src={card.src}
@@ -191,11 +195,18 @@ export function FocusCards({
               {card.src && (
                 <div
                   className={cn(
-                    "relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-secondary transition-shadow duration-500",
+                    "relative mb-5 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-secondary transition-shadow duration-500",
                     hovered === index &&
                       "shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_50px_rgba(255,255,255,0.1)]",
                   )}
-                  style={{ aspectRatio: ratioOf(card.aspect) }}
+                  style={{
+                    aspectRatio:
+                      card.aspect === "portrait"
+                        ? "3/4"
+                        : card.aspect === "landscape"
+                          ? "16/9"
+                          : "1/1",
+                  }}
                 >
                   <ProjectMedia
                     src={card.src}
