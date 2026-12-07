@@ -6,7 +6,7 @@ import ProjectMedia from "@/components/ui/project-media";
 export type CardType = {
   /** CTA label, e.g. "View on GitHub" */
   title: string;
-  /** Project name shown under the image */
+  /** Project name shown under the card */
   name?: string;
   /** What you specifically did on it */
   role?: string;
@@ -14,12 +14,8 @@ export type CardType = {
   description?: string;
   /** Tech stack chips */
   tags?: string[];
-  src: string;
-  /**
-   * Optional looping preview clip. Drop an .mp4 in `public/videos/` and set
-   * the path here (e.g. "/videos/smart-advisor.mp4"). The card then plays it
-   * on hover and falls back to `src` if the file is missing or fails.
-   */
+  src?: string;
+  /** Optional looping preview clip. */
   video?: string;
   ctaLink?: string;
   aspect?: "portrait" | "landscape" | "square";
@@ -98,8 +94,6 @@ export function FocusCards({
   const offsetRef = useRef(0);
   const resolveFit = (card: CardType) => card.fit ?? defaultFit;
 
-  // Only loop when there are enough cards to hide the seam. Below that the
-  // track is laid out to fit on screen instead, so nothing is unreachable.
   const isCarousel = cards.length >= 4;
   const infiniteCards = isCarousel ? [...cards, ...cards] : cards;
 
@@ -127,24 +121,26 @@ export function FocusCards({
       <div className="md:hidden flex flex-col gap-10 px-4 w-full">
         {cards.map((card, index) => (
           <a
-            key={`mobile-${card.src}-${index}`}
+            key={`mobile-${card.name ?? card.title}-${index}`}
             href={card.ctaLink ?? "#"}
             target="_blank"
             rel="noopener noreferrer"
             className="group block w-full"
           >
-            <div
-              className="relative w-full overflow-hidden rounded-2xl border border-border bg-secondary"
-              style={{ aspectRatio: ratioOf(card.aspect) }}
-            >
-              <ProjectMedia
-                src={card.src}
-                video={card.video}
-                alt={card.name ?? card.title}
-                fit={resolveFit(card)}
-                imgClassName="transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
+            {card.src && (
+              <div
+                className="relative w-full overflow-hidden rounded-2xl border border-border bg-secondary"
+                style={{ aspectRatio: ratioOf(card.aspect) }}
+              >
+                <ProjectMedia
+                  src={card.src}
+                  video={card.video}
+                  alt={card.name ?? card.title}
+                  fit={resolveFit(card)}
+                  imgClassName="transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            )}
 
             <CardMeta card={card} />
           </a>
@@ -155,8 +151,6 @@ export function FocusCards({
       <div
         className={cn(
           "hidden md:block relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-6 sm:py-10 bg-background",
-          // A short list can't auto-scroll, so let it scroll by hand instead
-          // of being clipped by overflow-hidden.
           isCarousel ? "overflow-hidden" : "overflow-x-auto",
         )}
       >
@@ -177,7 +171,6 @@ export function FocusCards({
               onMouseLeave={() => setHovered(null)}
               className={cn(
                 "group flex-none transition-all duration-500 ease-out",
-                // Narrower when static so the whole set fits on screen
                 isCarousel
                   ? card.aspect === "portrait"
                     ? "w-[clamp(10rem,30vw,21.875rem)]"
@@ -195,30 +188,30 @@ export function FocusCards({
                 hovered === index && "scale-105 z-10",
               )}
             >
-              {/* Image box keeps the aspect ratio; text lives below it */}
-              <div
-                className={cn(
-                  "relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-secondary transition-shadow duration-500",
-                  hovered === index &&
-                    "shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_50px_rgba(255,255,255,0.1)]",
-                )}
-                style={{ aspectRatio: ratioOf(card.aspect) }}
-              >
-                <ProjectMedia
-                  src={card.src}
-                  video={card.video}
-                  alt={card.name ?? card.title}
-                  fit={resolveFit(card)}
-                  imgClassName="transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
+              {card.src && (
+                <div
+                  className={cn(
+                    "relative overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-secondary transition-shadow duration-500",
+                    hovered === index &&
+                      "shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_50px_rgba(255,255,255,0.1)]",
+                  )}
+                  style={{ aspectRatio: ratioOf(card.aspect) }}
+                >
+                  <ProjectMedia
+                    src={card.src}
+                    video={card.video}
+                    alt={card.name ?? card.title}
+                    fit={resolveFit(card)}
+                    imgClassName="transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              )}
 
               <CardMeta card={card} />
             </a>
           ))}
         </div>
 
-        {/* Edge fades — only meaningful while the track is looping */}
         {isCarousel && (
           <>
             <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 md:w-40 bg-linear-to-r from-background/80 dark:from-background to-transparent z-20" />
